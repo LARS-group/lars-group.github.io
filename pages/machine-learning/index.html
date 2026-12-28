@@ -98,7 +98,13 @@
       .term { font-size: 13px; letter-spacing: .025em; }
       .columns { font-size: 15px; }
     }
+    .views { text-align: center; font-size: 14px; color: var(--muted); }
+    .views span { display: none; }
+    .views:has(strong:not(:empty)) { border-top: 1px solid var(--rule); padding-top: 22px; }
+    .views strong { margin: 0 .4em; color: var(--accent); font-size: 18px;
+                    font-variant-numeric: tabular-nums; }
     @media print {
+      .views { display: none; }
       body { background: white; font-size: 11pt; }
       main { width: 100%; margin: 0; }
       nav, summary::after { display: none; }
@@ -299,6 +305,10 @@
         </details>
       </div>
     </section>
+    <footer class="views">
+      <span id="busuanzi_container_page_pv">课程页面累计浏览<strong id="busuanzi_value_page_pv"></strong>次</span>
+    </footer>
   </main>
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
