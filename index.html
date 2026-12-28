@@ -37,6 +37,15 @@
 
 	.right-col {position: absolute;width: 18.75em;top: -3em;right: 0;}
 
+	.views {max-width: 880px; width: calc(100% - 40px); margin: 0 auto; text-align: center; color: #555;}
+	.views span {display: none;}
+	.views:has(strong:not(:empty)) {border-top: 1px solid #c9d6d3; padding: 18px 0 28px;}
+	.views strong {color: #006c62; font-size: 18px; font-variant-numeric: tabular-nums;}
+
+	@media print {
+		.views {display: none;}
+	}
+
 	@media (max-width: 650px) {
 		.page {padding-top: 20px;}
 
@@ -247,5 +256,9 @@ We welcome postdocs, graduate students, research engineers, and assistants. Join
 </tbody>
 </table>
 
+<footer class="views">
+	<span id="busuanzi_container_page_pv"><strong id="busuanzi_value_page_pv"></strong> homepage views</span>
+</footer>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 </body></html>
