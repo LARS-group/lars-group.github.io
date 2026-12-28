@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机器学习 · 清华大学电子工程系 · 2026 年秋季</title>
+  <meta name="description" content="姚权铭主讲的研究生专业基础课。由经典机器学习讲到深度网络与大语言模型，涵盖算法实现、方法比较、论文复现与技术创新。">
+  <style>
+    :root {
+      --ink: #152c36;
+      --accent: #006c62;
+      --muted: #46635f;
+      --rule: #c9d6d3;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fbfcf9; color: var(--ink);
+           font: 17px/1.8 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    main { width: min(960px, 88%); margin: clamp(24px, 5vw, 60px) auto; }
+    h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+    h1, h2 { font: 400 clamp(24px, 2.8vw, 32px)/1.25 var(--serif); }
+    h3, strong, dt { font-weight: 600; }
+    a { color: var(--accent); text-underline-offset: .24em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    [id] { scroll-margin-top: 16px; }
+    header { display: grid; grid-template-columns: 1fr 27%; align-items: center; gap: 4%; }
+    .term { color: var(--accent); font-weight: 600; letter-spacing: .08em; font-size: 14px; }
+    h1 { margin: 10px 0; font-size: clamp(44px, 6.5vw, 72px); letter-spacing: .03em; }
+    h1 small { display: inline-block; font-size: .48em; letter-spacing: -.025em; color: var(--muted); }
+    svg { width: 100%; color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 1.6em; padding: 20px 0 14px; font-size: 15px; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    section, .wide { padding: 28px 0; border-top: 1px solid var(--rule); }
+    section { display: grid; grid-template-columns: 32% minmax(0, 1fr); align-items: start; }
+    section > :first-child { padding-right: 12%; }
+    section:first-of-type, #lectures, #innovation { border-color: var(--ink); }
+    section:last-of-type { border-bottom: 1px solid var(--rule); }
+    h2 span { display: block; margin-bottom: 8px; font-size: .65em; color: var(--accent); }
+    small[lang="en"] { font-family: Georgia, "Times New Roman", serif; }
+    h2 small, dt small, .stages small { display: block; margin-top: 4px; color: var(--muted);
+                                      font-size: .68em; font-style: italic; font-weight: 400; }
+    h3 { font-size: 1.08em; color: var(--accent); }
+    p + p, h3 + p, p + ul { margin-top: .65em; }
+    .goals { padding: 0; list-style: none; }
+    .goals li + li { margin-top: .3em; }
+    .goals strong { margin-right: .8em; color: var(--accent); }
+    .quote { font-family: var(--serif); font-size: 1.14em; color: var(--accent); }
+    .columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 24px 0 0;
+               padding: 0; list-style: none; row-gap: 22px; }
+    .columns > * { padding: 0 18px; border-left: 1px solid var(--rule); }
+    .columns > :first-child { padding-left: 0; border: 0; }
+    .columns > :last-child { padding-right: 0; }
+    dt, .stages h3 { color: var(--accent); line-height: 1.35; font-size: 1.18em; }
+    dt small, .stages small { font-size: .85em; }
+    dd, .stages p { margin-top: 10px; font-size: .95em; line-height: 1.6; }
+    .lead { color: var(--muted); margin-top: 12px; font-size: .94em; line-height: 1.7; }
+    @media screen and (min-width: 761px) {
+      .lectures { grid-template-columns: 36% minmax(0, 1fr); }
+    }
+    .lectures ol { padding-left: 2.2em; list-style-type: decimal-leading-zero; }
+    .lectures li { padding-left: .65em; }
+    .lectures li + li, details + details { border-top: 1px solid #e2e9e6; }
+    .lectures li::marker, .stages li::before { color: var(--accent); font: 14px Consolas, monospace; }
+    .lectures a { display: flex; align-items: baseline; justify-content: space-between; gap: 1em;
+                  padding: 6px 0; text-decoration: none; color: inherit; }
+    .lectures a small { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .04em; }
+    .lectures a:hover, .lectures a:focus-visible { color: var(--accent); text-decoration: underline; }
+    .stages { counter-reset: stage; }
+    .stages li::before { counter-increment: stage; content: counter(stage, decimal-leading-zero);
+                         display: block; margin-bottom: 10px; }
+    .resources { font-size: .95em; }
+    .resources p + h3 { margin-top: 1em; }
+    .resources h3 + p { margin-top: .2em; }
+    summary { display: flex; align-items: baseline; justify-content: space-between; gap: 1em;
+              padding: 12px 0; cursor: pointer; font-weight: 600; line-height: 1.6; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font: 1.25em/1 Georgia, serif; }
+    details[open] summary::after { content: "−"; }
+    details[open] summary, summary:hover { color: var(--accent); }
+    details p { font-size: .95em; }
+    details p:last-child { margin-bottom: 18px; }
+    details:first-child summary { padding-top: 4px; }
+    @media screen and (max-width: 760px) {
+      body { font-size: 16px; }
+      header, section { grid-template-columns: 1fr; gap: 14px; }
+      section > :first-child { padding: 0; }
+      svg { display: none; }
+      section, .wide { padding: 22px 0; }
+      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+      .columns > :nth-child(odd) { padding-left: 0; padding-right: 12px; border: 0; }
+      .columns > :nth-child(even) { padding-left: 12px; padding-right: 0; }
+      nav { gap: 4px 1em; }
+    }
+    @media screen and (max-width: 520px) {
+      h1 small { display: block; margin-top: 4px; font-size: .56em; }
+      .term { font-size: 13px; letter-spacing: .025em; }
+      .columns { font-size: 15px; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      main { width: 100%; margin: 0; }
+      nav, summary::after { display: none; }
+      header { padding-bottom: 12pt; }
+      h1 { font-size: 32pt; }
+      h2 { font-size: 15pt; }
+      section, .wide { break-inside: avoid; padding: 12pt 0; }
+      section[aria-labelledby="qa"] { display: block; break-inside: auto; }
+      details { break-inside: avoid; }
+      details::details-content { display: block; content-visibility: visible; }
+      .lectures a { padding-block: 4pt; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="term">2026 年秋季 · 研究生专业基础课 · 48 学时</p>
+        <h1>机器学习 <small lang="en">Machine Learning</small></h1>
+        <p>清华大学电子工程系 · 姚权铭</p>
+      </div>
+      <svg viewBox="0 0 240 112" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+        <path d="M2 66 C72 66 82 -58 147 43 Q186 103 238 50"/>
+        <path d="M2 69 C72 69 86 -51 147 47 Q186 95 238 47"/>
+        <path d="M2 72 C72 72 90 -44 147 51 Q186 87 238 44"/>
+        <path d="M2 75 C72 75 94 -37 147 55 Q186 79 238 41"/>
+        <path d="M2 78 C72 78 98 -30 147 59 Q186 71 238 38"/>
+        <path d="M2 81 C72 81 102 -23 147 63 Q186 63 238 35"/>
+        <path d="M2 84 C72 84 106 -16 147 67 Q186 55 238 32"/>
+        <path d="M2 87 C72 87 110 -9 147 71 Q186 47 238 29"/>
+        <path d="M2 90 C72 90 114 -2 147 75 Q186 39 238 26"/>
+        <path d="M2 93 C72 93 118 5 147 79 Q186 31 238 23"/>
+        <path d="M2 96 C72 96 122 12 147 83 Q186 23 238 20"/>
+        <path d="M2 99 C72 99 126 19 147 87 Q186 15 238 17"/>
+        <path d="M2 102 C72 102 130 26 147 91 Q186 7 238 14"/>
+        <path d="M2 105 C72 105 134 33 147 95 Q186 -1 238 11"/>
+        <path d="M2 108 C72 108 138 40 147 99 Q186 -9 238 8"/>
+      </svg>
+    </header>
+    <nav aria-label="课程导航">
+      <a href="#course-objectives">课程目标</a>
+      <a href="#teaching-philosophy">教学理念</a>
+      <a href="#lectures">课程课件（13 讲）</a>
+      <a href="#innovation">从学习到创新</a>
+      <a href="#references">参考资料</a>
+      <a href="#qa">常见问题</a>
+    </nav>
+    <section aria-labelledby="course-objectives">
+      <h2 id="course-objectives">课程目标</h2>
+      <div>
+        <p>从经典的分类与回归，到深度神经网络，再到大语言模型，技术不断演进，许多基本问题却一脉相承。这门课希望帮助你：</p>
+        <ul class="goals">
+          <li><strong>掌握基础原理</strong>理解模型的数学基础、基本假设和算法设计。</li>
+          <li><strong>理解技术演进</strong>看清经典方法如何发展为今天的深度学习技术。</li>
+          <li><strong>培养研究能力</strong>独立完成问题建模、算法实现、实验设计与结果分析。</li>
+          <li><strong>探索技术创新</strong>发现现有方法的局限，提出自己的想法并验证它。</li>
+        </ul>
+      </div>
+    </section>
+    <section aria-labelledby="teaching-philosophy">
+      <h2 id="teaching-philosophy">教学理念</h2>
+      <div>
+        <p>我们鼓励同学们关注学术前沿，也沉下心来理解新技术背后的基本原理。</p>
+        <p>今天，人工智能可以辅助编程、推导公式和分析数据。我们更需要学会提出有价值的问题，理解方法背后的假设，独立判断结果是否可信。</p>
+        <p class="quote">把问题想深，才能在技术快速变化中走得更远。</p>
+      </div>
+    </section>
+    <div class="wide" role="region" aria-labelledby="framework">
+      <h2 id="framework">贯穿课程的四个基本问题</h2>
+      <dl class="columns">
+        <div>
+          <dt>模型<small lang="en">Model</small></dt>
+          <dd>模型能表达什么？</dd>
+        </div>
+        <div>
+          <dt>数据<small lang="en">Data</small></dt>
+          <dd>模型从哪些信息中学习？</dd>
+        </div>
+        <div>
+          <dt>目标<small lang="en">Objective</small></dt>
+          <dd>怎样衡量模型的好坏？</dd>
+        </div>
+        <div>
+          <dt>优化<small lang="en">Optimization</small></dt>
+          <dd>如何求得模型参数？</dd>
+        </div>
+      </dl>
+    </div>
+    <section class="lectures" id="lectures" aria-labelledby="part-I">
+      <div>
+        <h2 id="part-I"><span>第一部分</span>奠定基础<small lang="en">Foundations</small></h2>
+        <p class="lead">机器如何从有限的数据中学习，并对未见过的样本做出可靠的预测？</p>
+      </div>
+      <ol start="1">
+        <li><a href="slides/01-Introduction.pdf"><span>导论</span><small>PDF</small></a></li>
+        <li><a href="slides/02-Classification.pdf"><span>分类</span><small>PDF</small></a></li>
+        <li><a href="slides/03-Regression.pdf"><span>回归</span><small>PDF</small></a></li>
+        <li><a href="slides/04-Ensemble-Learning.pdf"><span>集成学习</span><small>PDF</small></a></li>
+        <li><a href="slides/05-Unsupervised-Learning.pdf"><span>无监督学习</span><small>PDF</small></a></li>
+        <li><a href="slides/06-Optimization.pdf"><span>优化方法</span><small>PDF</small></a></li>
+      </ol>
+    </section>
+    <section class="lectures" aria-labelledby="part-II">
+      <div>
+        <h2 id="part-II"><span>第二部分</span>走向深度<small lang="en">Going Deeper</small></h2>
+        <p class="lead">网络的深度如何影响模型的表达能力？数据的结构又如何影响网络的设计？</p>
+      </div>
+      <ol start="7">
+        <li><a href="slides/07-MLP.pdf"><span>多层感知机（MLP）</span><small>PDF</small></a></li>
+        <li><a href="slides/08-CNN.pdf"><span>卷积神经网络（CNN）</span><small>PDF</small></a></li>
+        <li><a href="slides/09-GNN.pdf"><span>图神经网络（GNN）</span><small>PDF</small></a></li>
+        <li><a href="slides/10-Transformer.pdf"><span>Transformer 架构</span><small>PDF</small></a></li>
+        <li><a href="slides/11-Generative-Models.pdf"><span>生成模型</span><small>PDF</small></a></li>
+      </ol>
+    </section>
+    <section class="lectures" aria-labelledby="part-III">
+      <div>
+        <h2 id="part-III"><span>第三部分</span>走向规模化<small lang="en">Scaling Up</small></h2>
+        <p class="lead">当训练数据、模型参数和算力不断增加，模型的能力会发生怎样的变化？</p>
+      </div>
+      <ol start="12">
+        <li><a href="slides/12-LLM-Basics.pdf"><span>大语言模型基础</span><small>PDF</small></a></li>
+        <li><a href="slides/13-LLM-Advanced.pdf"><span>大语言模型进阶</span><small>PDF</small></a></li>
+      </ol>
+    </section>
+    <div class="wide" id="innovation" role="region" aria-labelledby="innovation-title">
+      <h2 id="innovation-title">从学习到创新<small lang="en">From Learning to Innovation</small></h2>
+      <ol class="columns stages">
+        <li>
+          <h3>算法实现<small lang="en">Implementation</small></h3>
+          <p>从公式写到代码，弄清算法的每一步在做什么。</p>
+        </li>
+        <li>
+          <h3>方法比较<small lang="en">Comparison</small></h3>
+          <p>设计对照实验，判断不同方法各自在什么条件下有效。</p>
+        </li>
+        <li>
+          <h3>论文复现<small lang="en">Reproduction</small></h3>
+          <p>独立检验论文中的结论，解释实验结果与原文的差异。</p>
+        </li>
+        <li>
+          <h3>技术创新<small lang="en">Innovation</small></h3>
+          <p>找到现有方法的局限，提出改进并验证自己的想法。</p>
+        </li>
+      </ol>
+    </div>
+    <section aria-labelledby="references">
+      <h2 id="references">参考资料</h2>
+      <div class="resources">
+        <h3>经典教材</h3>
+        <p>张旭东、臧根林、邸瑞华等，《机器学习导论》</p>
+        <p>Hastie, Tibshirani &amp; Friedman, <cite lang="en">The Elements of Statistical Learning</cite></p>
+        <p>Goodfellow, Bengio &amp; Courville, <a href="https://www.deeplearningbook.org/" lang="en"><cite>Deep Learning</cite></a></p>
+        <h3>国内外课程</h3>
+        <p><a href="https://github.com/nndl/nndl.github.io">邱锡鹏《神经网络与深度学习》资料库</a> · <a href="https://cs229.stanford.edu/syllabus-fall2020.html">斯坦福大学 CS229 机器学习</a></p>
+        <h3>前沿论文</h3>
+        <p><a href="https://proceedings.mlr.press/">机器学习会议论文集（PMLR）</a> · <a href="https://proceedings.neurips.cc/">NeurIPS 论文集</a></p>
+      </div>
+    </section>
+    <section aria-labelledby="qa">
+      <h2 id="qa">常见问题</h2>
+      <div>
+        <details>
+          <summary>机器学习课程这么多，这一门有什么特别的？</summary>
+          <p>我们会把同一个问题交给不同的模型，再追问结果为什么不同。比如，给一本历史书分类，只看书名和简介够不够？知道哪些书经常被一起购买，会让分类更准确吗？</p>
+          <p>你会在同一批图书上比较传统分类器、图神经网络和大语言模型，分析哪些书分对了、哪些仍然分错了，再设计实验检验自己的解释。</p>
+        </details>
+        <details>
+          <summary>为什么现在还要学习机器学习基础算法和技术？</summary>
+          <p>大语言模型在预训练时常根据上文预测下一个词元（token）。把词表中的每个词元看作一个类别，你就会认出熟悉的多分类问题。学过分类与优化，就能进一步理解模型怎样给候选词元分配概率，又怎样根据预测误差调整参数。</p>
+          <p>基础算法也能提供比较基准。如果逻辑回归已经能准确区分大部分图书，大模型多分对了哪些书？这些改进值得额外投入多少时间和算力？</p>
+        </details>
+        <details>
+          <summary>有了 AI 编程工具，为什么还要自己实现算法？</summary>
+          <p>一段代码能运行，仍可能给出误导性的结果。比如，用测试集反复挑选参数，会让最终报告的准确率偏高。亲手实现训练和评估过程，能帮助你发现这类问题，也让你有能力检查和修改 AI 生成的代码。</p>
+        </details>
+        <details id="slides-language">
+          <summary>为什么课件采用英文？</summary>
+          <p>机器学习领域的许多前沿成果最先以英文论文发表。课件沿用原文的术语和数学符号，便于准确理解概念、核对推导，也方便大家直接阅读原始论文，跟进最新研究。</p>
+        </details>
+        <details>
+          <summary>学习这门课需要哪些数学和编程基础？</summary>
+          <p>建议熟悉微积分、线性代数和概率统计的基本概念，并能用 Python 读写数据、进行矩阵运算和绘图。可以先试着用 NumPy 实现一次线性回归的梯度更新，看看自己需要补充哪些知识。</p>
+        </details>
+        <details>
+          <summary>非人工智能研究方向的同学能从这门课中学到什么？</summary>
+          <p>你可以带着自己领域的问题来学。比如，在通信系统中，能否从少量观测恢复原始信号？第 3 讲会从回归讲到稀疏性与压缩感知。你可以据此分析手头的数据是否满足模型假设，再选择合适的验证方法。</p>
+        </details>
+        <details>
+          <summary>如何从课程学习走向科研与技术创新？</summary>
+          <p>从一次出乎意料的实验结果开始。比如，图神经网络加入邻居信息后，分类效果反而变差了。是因为相邻节点常常属于不同类别吗？你可以先统计相邻节点的类别关系，再尝试改变邻居信息的权重，用对照实验检验这个想法。</p>
+          <p>读论文时也可以这样追问。复现原有结果之后，试着找出方法失效的条件，再探索论文没有回答的问题。</p>
+        </details>
+        <details>
+          <summary>如何合理使用生成式 AI 工具？</summary>
+          <p>请先查看每次作业或项目对工具使用的具体要求。在允许的范围内，可以请 AI 解释概念、提示调试思路或补充测试用例。提交时请说明工具的用途，核验推导和实验结果，并确保自己能解释、修改和验证核心代码。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
